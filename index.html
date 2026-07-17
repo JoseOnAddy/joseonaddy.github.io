@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rivera Logistics | Government Procurement & Contract Management</title>
+    <style>
+        /* Color Scheme Variables from Logo */
+        :root {
+            --navy-primary: #1d3557;
+            --navy-dark: #112233;
+            --gold-accent: #c5a059;
+            --gold-light: #e5c583;
+            --bg-light: #f8f9fa;
+            --text-dark: #212529;
+            --text-muted: #6c757d;
+        }
+
+        /* Core Structure */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* Faded Watermark Background Centered Behind Content */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60vw;
+            height: 60vw;
+            max-width: 600px;
+            max-height: 600px;
+            background-image: url("https://ibb.co");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.03; /* Elegant, ultra-subtle fade */
+            z-index: -1; /* Keeps it strictly behind all elements */
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Clean, Centered Header Navigation */
+        header {
+            background-color: #ffffff;
+            border-bottom: 3px solid var(--gold-accent);
+            padding: 20px 0;
+        }
+        .nav-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--navy-primary);
+            letter-spacing: 2px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* Hero / Mission Section */
+        .hero {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+            color: #ffffff;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .motto {
+            font-size: 28px;
+            font-style: italic;
+            color: var(--gold-light);
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+        .mission-heading {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-accent);
+            margin-bottom: 10px;
+        }
+        .mission-text {
+            font-size: 20px;
+            max-width: 850px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* Capabilities / What We Do Section */
+        .capabilities {
+            padding: 80px 0;
+            background-color: rgba(248, 249, 250, 0.85); /* Slight transparency to let watermark peek through safely */
+        }
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: var(--navy-primary);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 4px;
+            flex: 1;
+            min-width: 280px;
+            max-width: 320px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--gold-accent);
+            text-align: center;
+        }
+        .card h3 {
+            color: var(--navy-primary);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        /* Call To Action / Partner Section */
+        .cta {
+            padding: 80px 0;
+            text-align: center;
+            background-color: transparent;
+        }
+        .cta-text {
+            max-width: 750px;
+            margin: 0 auto 30px auto;
+            font-size: 20px;
+            color: var(--navy-primary);
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--gold-accent);
+            color: var(--navy-dark);
+            padding: 15px 35px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(197, 160, 89, 0.3);
+        }
+        .btn:hover {
+            background-color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* Footer & Contact Block */
+        footer {
+            background-color: var(--navy-dark);
+            color: #ffffff;
+            padding: 60px 0 30px 0;
+            border-top: 5px solid var(--gold-accent);
+        }
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-info {
+            flex: 1;
+            min-width: 250px;
+        }
+        .footer-info h4 {
+            color: var(--gold-accent);
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .footer-info p {
+            color: #dddddd;
+            margin-bottom: 8px;
+        }
+        .footer-info a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+        .footer-info a:hover {
+            text-decoration: underline;
+        }
+        .copyright {
+            text-align: center;
+            color: #888888;
+            font-size: 14px;
+            border-top: 1px solid #223344;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Block -->
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo-text">Rivera Logistics</div>
+        </div>
+    </header>
+
+    <!-- Hero / Motto / Mission Section -->
+    <section class="hero">
+        <div class="container">
+            <p class="motto">“Do what you love, we’ll do what you don’t”</p>
+            <div class="mission-heading">Our Mission</div>
+            <p class="mission-text">
+                Rivera Logistics LLC streamlines public sector procurement through rapid-mobilization capital, rigorous risk management, and structured contract execution. We bridge the gap between municipal demands and localized field fulfillment, empowering licensed trade specialists through cash-flow stabilization while delivering seamless, fully compliant project delivery to state and local agencies.
+            </p>
+        </div>
+    </section>
+
+    <!-- Capabilities / What We Do Section -->
+    <section class="capabilities">
+        <div class="container">
+            <h2 class="section-title">What We Do</h2>
+            <p class="section-subtitle">We support the growth of our clients and suppliers by removing operational barriers across three primary sectors:</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Financial Liquidity</h3>
+                    <p>We optimize capital allocation and stabilize project cash flow, mitigating fiscal risk for immediate trade execution.</p>
+                </div>
+                <div class="card">
+                    <h3>Administrative Lift</h3>
+                    <p>Our team absorbs complex municipal compliance requirements, permitting burdens, and structural contract management.</p>
+                </div>
+                <div class="card">
+                    <h3>Market Accessibility</h3>
+                    <p>We open direct entry channels to public sector bids, positioning our partners to win highly restricted regional projects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action Section -->
+    <section class="cta">
+        <div class="container">
+            <p class="cta-text">
+                If you’d like us to deliver projects to your inbox, handle upfront costs, and manage the process for you, contact us to become a Rivera Logistics Partner.
+            </p>
+            <a href="mailto:Joseriveraiii33@gmail.com" class="btn">Become a Partner</a>
+        </div>
+    </section>
+
+    <!-- Footer / Contact Information Block -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h4>Corporate Headquarters</h4>
+                    <p>Rivera Logistics LLC</p>
+                    <p>930 Morrison Dr. Suite 408</p>
+                    <p>Charleston, SC 29403</p>
+                </div>
+                <div class="footer-info">
+                    <h4>Direct Communications</h4>
+                    <p><strong>Phone:</strong> 712-254-3634</p>
+                    <p><strong>Email:</strong> <a href="mailto:Joseriveraiii33@gmail.com">Joseriveraiii33@gmail.com</a></p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Rivera Logistics LLC. All Rights Reserved. | Government Procurement Services
